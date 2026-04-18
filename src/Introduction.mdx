@@ -1,0 +1,92 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Taskify UI / Introduction" />
+
+<div style={{ fontFamily: "'DM Sans', sans-serif", padding: "40px", maxWidth: "760px", margin: "0 auto" }}>
+
+<div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.25)", color: "#fbbf24", fontSize: "11px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", padding: "4px 12px", borderRadius: "100px", marginBottom: "24px" }}>
+  <span style={{ width: "6px", height: "6px", background: "#fbbf24", borderRadius: "50%", display: "inline-block" }} />
+  Taskify UI — v1.0.0
+</div>
+
+# 📚 Taskify Component Library
+
+A shared UI library for the **Taskify** project management app.
+Built with **React + TypeScript + Tailwind CSS**.
+
+---
+
+## 🧱 Components
+
+| Component | Description | Storybook Path |
+|-----------|-------------|----------------|
+| **Button** | All CTA actions — 5 variants, 3 sizes | `Taskify UI / Button` |
+| **Input** | Form fields — email, password, search | `Taskify UI / Input` |
+| **Card** | Container — 4 variants + sub-components | `Taskify UI / Card` |
+| **Badge** | Status labels — 7 color variants | `Taskify UI / Badge` |
+| **Avatar** | User avatars + AvatarGroup | `Taskify UI / Avatar` |
+| **Spinner** | Loading states — 5 sizes | `Taskify UI / Spinner` |
+| **Modal** | Dialogs — 4 sizes, keyboard close | `Taskify UI / Modal` |
+
+---
+
+## 🎨 Design Tokens
+
+```
+Background:    #030712   gray-950
+Surface:       #111827   gray-900
+Border:        #1f2937   gray-800
+Text Primary:  #f3f4f6   gray-100
+Text Muted:    #6b7280   gray-500
+Accent:        #fbbf24   amber-400
+Success:       #34d399   emerald-400
+Warning:       #fb923c   orange-400
+Danger:        #f87171   red-400
+```
+
+---
+
+## ⚡ Quick Usage
+
+```tsx
+import { Button } from './components/Button/Button';
+import { Input }  from './components/Input/Input';
+import { Card }   from './components/Card/Card';
+import { Badge }  from './components/Badge/Badge';
+
+// Button
+<Button label="Sign In" variant="primary" />
+<Button label="Cancel"  variant="ghost"   />
+<Button label="Delete"  variant="danger"  />
+
+// Input
+<Input label="Email" type="email" placeholder="you@taskify.com" fullWidth />
+
+// Badge
+<Badge label="In Progress" variant="warning" dot />
+<Badge label="Done"        variant="success" dot />
+```
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+├── components/
+│   ├── Button/   Button.tsx + Button.stories.tsx
+│   ├── Input/    Input.tsx  + Input.stories.tsx
+│   ├── Card/     Card.tsx   + Card.stories.tsx
+│   ├── Badge/    Badge.tsx  + Badge.stories.tsx
+│   ├── Avatar/   Avatar.tsx + Avatar.stories.tsx
+│   ├── Spinner/  Spinner.tsx + Spinner.stories.tsx
+│   └── Modal/    Modal.tsx  + Modal.stories.tsx
+├── index.css
+└── index.ts
+```
+
+---
+
+> Built by your PM 🤝 — Use these components to build every Taskify screen.
+
+</div>
