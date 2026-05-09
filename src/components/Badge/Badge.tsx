@@ -9,7 +9,7 @@ export type BadgeVariant =
   | "info"
   | "purple";
 
-export type BadgeSize = "sm" | "md";
+export type BadgeSize = "sm" | "md" | "counter";
 
 export interface BadgeProps {
   label: string;
@@ -41,8 +41,10 @@ const dotColors: Record<BadgeVariant, string> = {
 };
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: "px-2 py-0.5 text-[10px] rounded-md gap-1",
-  md: "px-2.5 py-1 text-xs rounded-lg gap-1.5",
+  sm:      "px-2 py-0.5 text-[10px] rounded-md gap-1",
+  md:      "px-2.5 py-1 text-xs rounded-lg gap-1.5",
+  // counter: pill shape, no text-transform, used in sidebar nav badges
+  counter: "px-1.5 py-0.5 text-[9px] rounded-full gap-1 min-w-[18px] justify-center",
 };
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -53,15 +55,18 @@ export const Badge: React.FC<BadgeProps> = ({
   removable = false,
   onRemove,
 }) => {
+  const isCounter = size === "counter";
+
   return (
     <span
       className={[
-        "inline-flex items-center font-semibold tracking-wide uppercase",
+        "inline-flex items-center font-semibold",
+        isCounter ? "" : "tracking-wide uppercase",
         variantClasses[variant],
         sizeClasses[size],
       ].join(" ")}
     >
-      {dot && (
+      {dot && !isCounter && (
         <span
           className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotColors[variant]}`}
         />
